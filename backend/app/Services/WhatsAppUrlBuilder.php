@@ -20,7 +20,7 @@ class WhatsAppUrlBuilder
     public static function buildOrderConfirmation(Order $order): array
     {
         $order->loadMissing('items');
-        $adminWa = PhoneNormalizer::normalize((string) StoreSetting::getValue('whatsapp_admin_number', '6281200000000'));
+        $adminWa = PhoneNormalizer::normalize((string) StoreSetting::getValue('whatsapp_admin_number', '6281266354183'));
 
         $itemLines = $order->items->map(function ($item): string {
             return "- {$item->product_name_snapshot} ({$item->variant_name_snapshot}) x{$item->quantity} = ".self::formatRupiah($item->line_total);
@@ -51,7 +51,7 @@ class WhatsAppUrlBuilder
 
     public static function buildOrderHelpUrl(string $orderCode): string
     {
-        $adminWa = PhoneNormalizer::normalize((string) StoreSetting::getValue('whatsapp_admin_number', '6281200000000'));
+        $adminWa = PhoneNormalizer::normalize((string) StoreSetting::getValue('whatsapp_admin_number', '6281266354183'));
         $message = "Halo Admin TrustApp, saya ingin menanyakan status pesanan dengan Kode Order: {$orderCode}";
 
         return 'https://wa.me/'.$adminWa.'?text='.rawurlencode($message);

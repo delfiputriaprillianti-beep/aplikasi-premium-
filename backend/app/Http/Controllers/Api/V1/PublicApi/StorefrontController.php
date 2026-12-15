@@ -53,7 +53,7 @@ class StorefrontController extends Controller
             'data' => [
                 'store' => [
                     'name' => $settings['store_name'] ?? 'TrustApp',
-                    'whatsapp_number' => $settings['whatsapp_admin_number'] ?? '6281200000000',
+                    'whatsapp_number' => $settings['whatsapp_admin_number'] ?? '6281266354183',
                     'email' => $settings['store_email'] ?? 'support@trustapp.id',
                     'operating_hours' => $settings['operating_hours'] ?? '08.00 - 22.00 WIB',
                 ],
@@ -200,7 +200,9 @@ class StorefrontController extends Controller
             'short_description' => $product->short_description,
             'badge_code' => $product->badge_code,
             'brand_color' => $product->brand_color,
-            'image_url' => $product->image_path ? asset('storage/'.$product->image_path) : null,
+            'image_url' => $product->image_path
+                ? (str_starts_with($product->image_path, '/') ? $product->image_path : asset('storage/'.$product->image_path))
+                : null,
             'is_featured' => $product->is_featured,
             'category' => $product->category ? [
                 'id' => $product->category->id,

@@ -12,6 +12,7 @@ use App\Models\ProductVariant;
 use App\Services\ContactMasker;
 use App\Services\OrderCodeGenerator;
 use App\Services\PhoneNormalizer;
+use App\Services\WhatsAppGatewayService;
 use App\Services\WhatsAppUrlBuilder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -125,6 +126,7 @@ class OrderController extends Controller
         });
 
         $wa = WhatsAppUrlBuilder::buildOrderConfirmation($order);
+        app(WhatsAppGatewayService::class)->notifyNewOrder($order);
 
         return response()->json([
             'success' => true,

@@ -268,8 +268,8 @@ export function AdminPosPage() {
 
         {/* Right: Sticky POS Receipt Panel */}
         <div className="xl:col-span-5 xl:sticky xl:top-6 bg-white border border-[#DFDDD4] rounded-[16px] overflow-hidden">
-          <div className="bg-[#111D18] text-white px-6 py-5 space-y-1">
-            <p className="font-mono-num font-bold text-[11px] text-[#5EEAD4]">STRUK KASIR POS</p>
+          <div className="bg-[#111111] text-white px-6 py-5 border-b-2 border-[#FFBB00] space-y-1">
+            <p className="font-mono-num font-bold text-[11px] text-[#FFBB00]">STRUK KASIR POS</p>
             <h2 className="font-display font-bold text-xl">
               Transaksi Baru · {cart.reduce((s, i) => s + i.quantity, 0)} Item
             </h2>
@@ -438,7 +438,7 @@ export function AdminPosPage() {
               type="button"
               disabled={submitPos.isPending || cart.length === 0}
               onClick={() => submitPos.mutate()}
-              className="w-full py-3.5 px-4 rounded-[10px] bg-[#0F766E] hover:bg-[#115E59] disabled:opacity-50 text-white text-sm font-semibold transition"
+              className="w-full py-3.5 px-4 rounded-[4px] bg-[#FFBB00] hover:bg-[#111111] text-[#111111] hover:text-[#FFBB00] disabled:opacity-50 text-sm font-bold transition"
             >
               {submitPos.isPending ? 'Menyimpan...' : 'Simpan Transaksi & Terbitkan Kode'}
             </button>

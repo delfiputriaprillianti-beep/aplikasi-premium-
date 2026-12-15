@@ -81,7 +81,7 @@ export function AdminTransactionsPage() {
         </div>
         <Link
           to="/admin/pos"
-          className="self-start sm:self-auto px-4 py-2.5 rounded-[10px] bg-[#0F766E] hover:bg-[#115E59] text-white text-[13px] font-semibold"
+          className="self-start sm:self-auto px-4 py-2.5 rounded-[4px] bg-[#FFBB00] hover:bg-[#111111] text-[#111111] hover:text-[#FFBB00] text-[13px] font-bold transition"
         >
           + Input Kasir POS
         </Link>
@@ -196,11 +196,11 @@ export function AdminTransactionsPage() {
                 </span>
               </div>
 
-              <div className="bg-[#111D18] text-white rounded-[10px] p-3.5 space-y-1">
-                <p className="font-mono-num text-[10px] text-[#9BA7A1]">
+              <div className="bg-[#111111] text-white rounded-[5px] p-3.5 border-l-4 border-[#FFBB00] space-y-1">
+                <p className="font-mono-num text-[10px] text-white/60">
                   KODE ORDER · {selectedOrder.source === 'pos_manual' ? 'POS MANUAL' : 'WEB STOREFRONT'}
                 </p>
-                <p className="font-mono-num font-bold text-lg text-[#5EEAD4]">
+                <p className="font-mono-num font-bold text-lg text-[#FFBB00]">
                   {selectedOrder.order_code}
                 </p>
               </div>
@@ -283,7 +283,7 @@ export function AdminTransactionsPage() {
                   type="button"
                   disabled={updateOrder.isPending}
                   onClick={() => updateOrder.mutate()}
-                  className="w-full py-3 px-4 rounded-[10px] bg-[#0F766E] hover:bg-[#115E59] disabled:opacity-60 text-white text-[13px] font-semibold transition"
+                  className="w-full py-3 px-4 rounded-[4px] bg-[#FFBB00] hover:bg-[#111111] text-[#111111] hover:text-[#FFBB00] disabled:opacity-60 text-[13px] font-bold transition"
                 >
                   {updateOrder.isPending ? 'Menyimpan...' : 'Simpan Perubahan Status'}
                 </button>

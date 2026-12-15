@@ -34,6 +34,9 @@ const AdminReportsPage = lazy(() =>
 const AdminSettingsPage = lazy(() =>
   import('@/features/admin/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage }))
 );
+const AdminWhatsappInboxPage = lazy(() =>
+  import('@/features/admin/AdminWhatsappInboxPage').then((m) => ({ default: m.AdminWhatsappInboxPage }))
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -88,6 +91,7 @@ export default function App() {
           >
             <Route index element={<AdminDashboardPage />} />
             <Route path="pos" element={<AdminPosPage />} />
+            <Route path="chat-wa" element={<AdminWhatsappInboxPage />} />
             <Route path="transaksi" element={<AdminTransactionsPage />} />
             <Route path="produk" element={<AdminCatalogPage />} />
             <Route path="laporan" element={<AdminReportsPage />} />

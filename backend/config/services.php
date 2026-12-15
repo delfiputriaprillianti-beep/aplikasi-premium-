@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'whatsapp_gateway' => [
+        'url' => rtrim((string) env('WA_GATEWAY_URL', 'http://127.0.0.1:3001'), '/'),
+        'secret' => (string) env('WA_GATEWAY_SECRET', 'trustapp-wa-local-secret'),
+    ],
+
 ];

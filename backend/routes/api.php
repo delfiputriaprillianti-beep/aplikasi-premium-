@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\Admin\ProductController as AdminProductControlle
 use App\Http\Controllers\Api\V1\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Api\V1\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Api\V1\Admin\TransactionController as AdminTransactionController;
+use App\Http\Controllers\Api\V1\Admin\WhatsAppController as AdminWhatsAppController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\PublicApi\ContactController as PublicContactController;
 use App\Http\Controllers\Api\V1\PublicApi\OrderController as PublicOrderController;
@@ -38,6 +39,9 @@ Route::prefix('v1')->group(function (): void {
         Route::post('/contact', [PublicContactController::class, 'store'])
             ->middleware('throttle:public-contact');
     });
+
+    // Internal local WhatsApp gateway webhook (authenticated via X-Gateway-Secret)
+    Route::post('/internal/whatsapp/incoming', [AdminWhatsAppController::class, 'incomingWebhook']);
 
     // Admin POS API (Isolated Auth Gate)
     Route::prefix('admin')->group(function (): void {
@@ -80,8 +84,21 @@ Route::prefix('v1')->group(function (): void {
             Route::put('/settings', [AdminSettingController::class, 'updateSettings']);
             Route::post('/payment-methods', [AdminSettingController::class, 'storePaymentMethod']);
             Route::put('/payment-methods/{paymentMethod}', [AdminSettingController::class, 'updatePaymentMethod']);
+            Route::post('/payment-methods/{paymentMethod}/qris', [AdminSettingController::class, 'uploadQrisImage']);
             Route::get('/contact-messages', [AdminSettingController::class, 'contactMessages']);
             Route::patch('/contact-messages/{contactMessage}', [AdminSettingController::class, 'updateContactMessage']);
+
+            // WhatsApp QR Gateway & Live Chat Inbox
+            Route::get('/whatsapp/status', [AdminWhatsAppController::class, 'status']);
+            Route::post('/whatsapp/connect', [AdminWhatsAppController::class, 'connect']);
+            Route::post('/whatsapp/logout', [AdminWhatsAppController::class, 'logout']);
+            Route::post('/whatsapp/test', [AdminWhatsAppController::class, 'sendTest']);
+            Route::get('/whatsapp/groups', [AdminWhatsAppController::class, 'groups']);
+            Route::post('/whatsapp/join-group', [AdminWhatsAppController::class, 'joinGroup']);
+            Route::put('/whatsapp/notify-target', [AdminWhatsAppController::class, 'updateNotifyTarget']);
+            Route::get('/whatsapp/chats', [AdminWhatsAppController::class, 'chats']);
+            Route::get('/whatsapp/chats/{phone}', [AdminWhatsAppController::class, 'chatMessages']);
+            Route::post('/whatsapp/chats/{phone}/reply', [AdminWhatsAppController::class, 'replyChat']);
         });
     });
 });

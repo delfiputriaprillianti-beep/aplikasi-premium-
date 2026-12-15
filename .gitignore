@@ -36,6 +36,9 @@ backend/storage/logs/*.log
 # Legacy backup (local archive only)
 _legacy_blade_backup/
 
+# WhatsApp Gateway session credentials
+wa-gateway/auth_info/
+
 # OS & Editor files
 .DS_Store
 Thumbs.db

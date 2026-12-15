@@ -12,17 +12,24 @@ use App\Models\StoreSetting;
 use App\Services\PhoneNormalizer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class SettingController extends Controller
 {
     public function index(): JsonResponse
     {
+        $methods = PaymentMethod::query()->orderBy('sort_order')->get()->map(function (PaymentMethod $pm): array {
+            $arr = $pm->toArray();
+            $arr['qris_image_url'] = $pm->qris_image_path ? asset('storage/'.$pm->qris_image_path) : null;
+            return $arr;
+        });
+
         return response()->json([
             'success' => true,
             'message' => 'Pengaturan toko berhasil dimuat.',
             'data' => [
                 'settings' => StoreSetting::allKeyed(),
-                'payment_methods' => PaymentMethod::query()->orderBy('sort_order')->get(),
+                'payment_methods' => $methods,
             ],
         ]);
     }
@@ -100,6 +107,33 @@ class SettingController extends Controller
             'success' => true,
             'message' => 'Metode pembayaran berhasil diperbarui.',
             'data' => $paymentMethod->fresh(),
+        ]);
+    }
+
+    public function uploadQrisImage(Request $request, PaymentMethod $paymentMethod): JsonResponse
+    {
+        $request->validate([
+            'qris_image' => ['required', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'],
+        ], [
+            'qris_image.required' => 'Pilih file gambar QRIS terlebih dahulu.',
+            'qris_image.image' => 'File harus berupa gambar (PNG, JPG, atau WEBP).',
+            'qris_image.max' => 'Ukuran gambar QRIS maksimal 2 MB.',
+        ]);
+
+        if ($paymentMethod->qris_image_path && Storage::disk('public')->exists($paymentMethod->qris_image_path)) {
+            Storage::disk('public')->delete($paymentMethod->qris_image_path);
+        }
+
+        $path = $request->file('qris_image')->store('qris', 'public');
+        $paymentMethod->update(['qris_image_path' => $path]);
+
+        $data = $paymentMethod->fresh()->toArray();
+        $data['qris_image_url'] = asset('storage/'.$path);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Gambar QRIS berhasil diunggah dan langsung aktif di halaman pembayaran.',
+            'data' => $data,
         ]);
     }
 

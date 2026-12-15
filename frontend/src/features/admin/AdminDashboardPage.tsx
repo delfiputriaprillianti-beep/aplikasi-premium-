@@ -2,7 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api } from '@/lib/api';
-import { formatRupiah, getStatusBadgeStyle } from '@/lib/format';
+import { formatDateTimeId, formatRupiah, getStatusBadgeStyle } from '@/lib/format';
+import type { WhatsappChatThread } from '@/features/admin/AdminWhatsappInboxPage';
 import type { ApiResponse, DashboardData } from '@/types';
 
 export function AdminDashboardPage() {
@@ -12,6 +13,17 @@ export function AdminDashboardPage() {
       const res = await api.get<ApiResponse<DashboardData>>('/admin/dashboard');
       return res.data.data;
     },
+  });
+
+  const { data: waChatsData } = useQuery({
+    queryKey: ['admin-whatsapp-chats-dashboard'],
+    queryFn: async () => {
+      const res = await api.get<ApiResponse<{ total_unread: number; threads: WhatsappChatThread[] }>>(
+        '/admin/whatsapp/chats'
+      );
+      return res.data.data;
+    },
+    refetchInterval: 5000,
   });
 
   if (isLoading) {
@@ -58,7 +70,7 @@ export function AdminDashboardPage() {
         </div>
         <Link
           to="/admin/pos"
-          className="self-start sm:self-auto px-4 py-2.5 rounded-[10px] bg-[#0F766E] hover:bg-[#115E59] text-white text-[13px] font-semibold transition"
+          className="self-start sm:self-auto px-4 py-2.5 rounded-[4px] bg-[#FFBB00] hover:bg-[#111111] text-[#111111] hover:text-[#FFBB00] text-[13px] font-bold transition"
         >
           + Transaksi Kasir POS
         </Link>
@@ -68,7 +80,7 @@ export function AdminDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="bg-white border border-[#DFDDD4] rounded-[14px] p-5 space-y-2">
           <p className="text-[13px] font-medium text-[#4E5A54]">Omzet Hari Ini</p>
-          <p className="font-mono-num font-bold text-2xl text-[#0F766E]">
+          <p className="font-mono-num font-bold text-2xl text-[#111111]">
             {formatRupiah(kpis.today_revenue)}
           </p>
           <p className="text-xs text-[#6C7772]">{kpis.today_orders} transaksi selesai hari ini</p>
@@ -124,7 +136,7 @@ export function AdminDashboardPage() {
                   {sales_trend.map((entry, idx) => (
                     <Cell
                       key={entry.date}
-                      fill={idx === sales_trend.length - 1 ? '#0F766E' : '#C6E2DE'}
+                      fill={idx === sales_trend.length - 1 ? '#FFBB00' : '#282828'}
                     />
                   ))}
                 </Bar>
@@ -203,6 +215,57 @@ export function AdminDashboardPage() {
             </tbody>
           </table>
         </div>
+      </div>
+
+      {/* Chat WhatsApp Masuk Terbaru */}
+      <div className="bg-white border border-[#DFDDD4] rounded-[14px] p-5 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <h2 className="font-bold text-base text-[#141917]">Chat WhatsApp Pelanggan Terbaru</h2>
+            {(waChatsData?.total_unread ?? 0) > 0 && (
+              <span className="px-2 py-0.5 rounded-full bg-[#FFBB00] text-[#111111] text-xs font-bold">
+                {waChatsData?.total_unread} belum dibaca
+              </span>
+            )}
+          </div>
+          <Link to="/admin/chat-wa" className="text-[13px] font-semibold text-[#0F766E] hover:underline">
+            Buka Inbox Chat WA
+          </Link>
+        </div>
+
+        {!waChatsData?.threads?.length ? (
+          <p className="text-xs text-[#6C7772] py-4">
+            Belum ada chat WhatsApp masuk. Pesan pelanggan ke nomor admin yang tertaut akan tampil otomatis di sini.
+          </p>
+        ) : (
+          <div className="divide-y divide-[#EDEBE4]">
+            {waChatsData.threads.slice(0, 5).map((thread) => (
+              <Link
+                key={thread.phone}
+                to="/admin/chat-wa"
+                className="py-3 flex items-center justify-between gap-3 hover:bg-[#F6F5F1]/60 px-2 rounded-[8px] transition"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold text-sm text-[#141917]">{thread.customer_name}</span>
+                    <span className="font-mono-num text-xs text-[#6C7772]">+{thread.phone}</span>
+                  </div>
+                  <p className="text-xs text-[#4E5A54] truncate">{thread.last_message}</p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  {thread.unread_count > 0 && (
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFBB00] text-[#111111] text-[10px] font-bold">
+                      {thread.unread_count} baru
+                    </span>
+                  )}
+                  <span className="font-mono-num text-[11px] text-[#6C7772]">
+                    {formatDateTimeId(thread.last_sent_at)}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

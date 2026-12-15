@@ -42,7 +42,9 @@ class ProductController extends Controller
             'description' => $p->description,
             'badge_code' => $p->badge_code,
             'brand_color' => $p->brand_color,
-            'image_url' => $p->image_path ? asset('storage/'.$p->image_path) : null,
+            'image_url' => $p->image_path
+                ? (str_starts_with($p->image_path, '/') ? $p->image_path : asset('storage/'.$p->image_path))
+                : null,
             'is_featured' => $p->is_featured,
             'is_active' => $p->is_active,
             'sort_order' => $p->sort_order,

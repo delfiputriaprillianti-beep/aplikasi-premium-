@@ -161,8 +161,8 @@ export function AdminReportsPage() {
                       contentStyle={{ borderRadius: 10, borderColor: '#DFDDD4', fontSize: 12 }}
                     />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
-                    <Bar dataKey="web_revenue" name="Web Storefront" fill="#0F766E" radius={[6, 6, 0, 0]} maxBarSize={32} />
-                    <Bar dataKey="pos_revenue" name="POS Manual" fill="#111D18" radius={[6, 6, 0, 0]} maxBarSize={32} />
+                    <Bar dataKey="web_revenue" name="Web Storefront" fill="#FFBB00" radius={[4, 4, 0, 0]} maxBarSize={32} />
+                    <Bar dataKey="pos_revenue" name="POS Manual" fill="#282828" radius={[4, 4, 0, 0]} maxBarSize={32} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -186,7 +186,7 @@ export function AdminReportsPage() {
                         className="h-full rounded"
                         style={{
                           width: `${Math.min(100, pm.percentage)}%`,
-                          backgroundColor: idx === 0 ? '#0F766E' : idx === 1 ? '#111D18' : '#6C7772',
+                          backgroundColor: idx === 0 ? '#FFBB00' : idx === 1 ? '#282828' : '#777777',
                         }}
                       />
                     </div>

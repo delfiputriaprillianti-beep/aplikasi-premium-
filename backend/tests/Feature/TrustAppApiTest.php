@@ -40,7 +40,7 @@ class TrustAppApiTest extends TestCase
     public function test_guest_can_order_without_login_and_server_enforces_real_price(): void
     {
         $variant = ProductVariant::query()->whereHas('product', fn ($q) => $q->where('slug', 'capcut-pro'))->firstOrFail();
-        $pm = PaymentMethod::query()->where('type', 'qris')->firstOrFail();
+        $pm = PaymentMethod::query()->where('type', '!=', 'cash')->firstOrFail();
 
         $res = $this->postJson('/api/v1/public/orders', [
             'customer_email' => 'Tester@Gmail.com',

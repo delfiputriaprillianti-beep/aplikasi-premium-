@@ -1,30 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #F6F5F1;
+  --color-gold: #FFBB00;
+  --color-gold-hover: #E5A800;
+  --color-gold-soft: #FFF7DB;
+  --color-charcoal: #282828;
+  --color-charcoal-light: #353535;
+  --color-obsidian: #111111;
   --color-surface: #FFFFFF;
-  --color-subtle: #EDEBE4;
-  --color-ink-surface: #111D18;
-  --color-ink: #141917;
-  --color-sage: #4E5A54;
-  --color-mist: #6C7772;
-  --color-hairline: #DFDDD4;
-  --color-hairline-strong: #C6C3B8;
-  --color-emerald-trust: #0F766E;
-  --color-emerald-deep: #115E59;
-  --color-mint-wash: #E6F4F1;
-  --color-wa-green: #15803D;
+  --color-canvas-light: #F7F7F7;
+  --color-ink: #282828;
+  --color-muted: #666666;
+  --color-hairline: #E6E6E6;
+  --color-hairline-dark: rgba(255, 255, 255, 0.12);
 
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: #FFFFFF;
+    color: #282828;
     scroll-behavior: smooth;
   }
 
@@ -55,9 +54,17 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-emerald-trust);
+    outline: 2px solid #FFBB00;
     outline-offset: 2px;
   }
+}
+
+.xtra-hero-bg {
+  background-color: #303030;
+  background-image:
+    radial-gradient(circle at 18% 28%, rgba(255, 255, 255, 0.08) 0%, transparent 48%),
+    radial-gradient(circle at 82% 20%, rgba(255, 187, 0, 0.09) 0%, transparent 45%),
+    linear-gradient(180deg, #363636 0%, #242424 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

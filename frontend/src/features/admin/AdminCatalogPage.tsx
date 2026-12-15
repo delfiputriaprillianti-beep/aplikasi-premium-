@@ -4,6 +4,7 @@ import { Plus, Trash2, X } from 'lucide-react';
 import { api, extractApiError } from '@/lib/api';
 import { formatRupiah, getAccountTypeLabel } from '@/lib/format';
 import type { AdminProduct, AdminVariant, ApiResponse, Category } from '@/types';
+import { ProductIcon } from '@/features/storefront/components/ProductIcon';
 
 export function AdminCatalogPage() {
   const queryClient = useQueryClient();
@@ -193,7 +194,7 @@ export function AdminCatalogPage() {
               if (!prodCatId && categories[0]) setProdCatId(String(categories[0].id));
               setShowProdModal(true);
             }}
-            className="px-4 py-2.5 rounded-[10px] bg-[#0F766E] hover:bg-[#115E59] text-white text-[13px] font-semibold inline-flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-[4px] bg-[#FFBB00] hover:bg-[#111111] text-[#111111] hover:text-[#FFBB00] text-[13px] font-bold inline-flex items-center gap-1.5 transition"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Produk</span>
@@ -251,12 +252,13 @@ export function AdminCatalogPage() {
               <div key={product.id} className="bg-white border border-[#DFDDD4] rounded-[14px] p-5 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span
-                      className="w-9 h-9 rounded-[8px] font-display font-bold text-xs text-white flex items-center justify-center"
-                      style={{ backgroundColor: product.brand_color }}
-                    >
-                      {product.badge_code}
-                    </span>
+                    <ProductIcon
+                      name={product.name}
+                      imageUrl={product.image_url}
+                      badgeCode={product.badge_code}
+                      brandColor={product.brand_color}
+                      sizeClass="w-9 h-9"
+                    />
                     <h2 className="font-display font-bold text-xl text-[#141917]">{product.name}</h2>
                     {product.category && (
                       <span className="px-2.5 py-1 rounded-[6px] bg-[#EDEBE4] text-[#4E5A54] text-xs font-semibold">

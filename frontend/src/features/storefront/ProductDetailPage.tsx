@@ -4,9 +4,11 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { ArrowRight } from 'lucide-react';
 import { api, extractApiError } from '@/lib/api';
 import { formatRupiah, getAccountTypeLabel } from '@/lib/format';
 import type { ApiResponse, GuestOrderConfirmation, PublicProduct } from '@/types';
+import { ProductIcon } from './components/ProductIcon';
 
 const orderSchema = z.object({
   customer_email: z.string().trim().email('Masukkan format email aktif yang valid.'),
@@ -90,14 +92,14 @@ export function ProductDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 animate-pulse">
+      <div className="bg-[#F7F7F7] min-h-[75dvh]">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-12 animate-pulse grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 space-y-4">
-            <div className="h-10 w-1/2 bg-[#EDEBE4] rounded" />
-            <div className="h-24 w-full bg-[#EDEBE4] rounded-[12px]" />
-            <div className="h-20 w-full bg-[#EDEBE4] rounded-[12px]" />
+            <div className="h-10 w-1/2 bg-[#E5E5E5] rounded" />
+            <div className="h-24 w-full bg-[#E5E5E5] rounded" />
+            <div className="h-20 w-full bg-[#E5E5E5] rounded" />
           </div>
-          <div className="lg:col-span-5 h-[480px] bg-white border border-[#DFDDD4] rounded-[16px]" />
+          <div className="lg:col-span-5 h-[480px] bg-white rounded-[5px]" />
         </div>
       </div>
     );
@@ -105,12 +107,11 @@ export function ProductDetailPage() {
 
   if (isError || !product) {
     return (
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-16 text-center space-y-4">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 text-center space-y-4">
         <h1 className="font-display font-bold text-2xl">Produk tidak ditemukan</h1>
-        <p className="text-sm text-[#4E5A54]">Aplikasi yang Anda cari mungkin sudah tidak aktif.</p>
         <Link
           to="/produk"
-          className="inline-block px-5 py-3 rounded-[10px] bg-[#0F766E] text-white text-sm font-semibold"
+          className="inline-block px-5 py-3 rounded-[4px] bg-[#FFBB00] text-[#111111] text-sm font-bold"
         >
           Kembali ke Katalog Produk
         </Link>
@@ -119,252 +120,265 @@ export function ProductDetailPage() {
   }
 
   return (
-    <section className="max-w-[1240px] mx-auto px-5 sm:px-8 py-9 space-y-6">
-      <nav aria-label="Breadcrumb" className="text-[13px] font-medium text-[#6C7772] flex items-center gap-2">
-        <Link to="/" className="hover:text-[#0F766E]">Beranda</Link>
-        <span>/</span>
-        <Link to="/produk" className="hover:text-[#0F766E]">Produk</Link>
-        <span>/</span>
-        <span className="text-[#141917]">{product.name}</span>
-      </nav>
+    <div className="bg-[#F7F7F7] min-h-[80dvh]">
+      {/* Dark Charcoal Product Header */}
+      <section className="xtra-hero-bg text-white py-10 border-b border-white/10">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-4">
+          <nav aria-label="Breadcrumb" className="text-xs font-medium text-white/60 flex items-center gap-2">
+            <Link to="/" className="hover:text-[#FFBB00]">Beranda</Link>
+            <span>/</span>
+            <Link to="/produk" className="hover:text-[#FFBB00]">Produk</Link>
+            <span>/</span>
+            <span className="text-[#FFBB00]">{product.name}</span>
+          </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        {/* Left: Product Info & Variant Selection */}
-        <div className="lg:col-span-7 space-y-6">
           <div className="flex items-center gap-4">
-            <div
-              className="w-12 h-12 rounded-[10px] font-display font-bold text-lg text-white flex items-center justify-center shrink-0"
-              style={{ backgroundColor: product.brand_color || '#0F766E' }}
-              aria-hidden="true"
-            >
-              {product.badge_code}
-            </div>
+            <ProductIcon
+              name={product.name}
+              imageUrl={product.image_url}
+              badgeCode={product.badge_code}
+              brandColor={product.brand_color}
+              sizeClass="w-14 h-14"
+            />
             <div>
-              <p className="text-xs font-semibold text-[#0F766E]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#FFBB00]">
                 {product.category?.name} · {product.is_available ? 'Tersedia' : 'Stok Habis'}
               </p>
-              <h1 className="font-display font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-[#141917]">
+              <h1 className="font-display font-semibold text-3xl sm:text-4xl text-white">
                 {product.name}
               </h1>
             </div>
           </div>
-
-          <p className="text-[15px] leading-relaxed text-[#4E5A54]">{product.description}</p>
-
-          <div className="space-y-3">
-            <h2 className="font-display font-semibold text-xl text-[#141917]">
-              1. Pilih Paket & Varian Durasi
-            </h2>
-            <div className="space-y-3" role="radiogroup" aria-label="Pilihan varian produk">
-              {(product.variants ?? []).map((variant) => {
-                const isSelected = variant.id === selectedVariantId;
-                return (
-                  <button
-                    key={variant.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={isSelected}
-                    disabled={!variant.is_available}
-                    onClick={() => setSelectedVariantId(variant.id)}
-                    className={`w-full text-left px-5 py-4 rounded-[12px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition ${
-                      !variant.is_available
-                        ? 'bg-[#F6F5F1] border border-[#DFDDD4] opacity-60'
-                        : isSelected
-                          ? 'bg-[#E6F4F1] border-2 border-[#0F766E]'
-                          : 'bg-white border border-[#DFDDD4] hover:border-[#0F766E]'
-                    }`}
-                  >
-                    <div>
-                      <p className="font-bold text-[15px] text-[#141917]">{variant.name}</p>
-                      <p className="text-[13px] text-[#4E5A54]">
-                        {variant.duration_label} · Tipe {getAccountTypeLabel(variant.account_type)}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      {!variant.is_available ? (
-                        <span className="px-2.5 py-1 rounded-[6px] bg-[#FEE2E2] text-[#B91C1C] text-xs font-semibold">
-                          Habis
-                        </span>
-                      ) : isSelected ? (
-                        <span className="px-2.5 py-1 rounded-[6px] bg-[#0F766E] text-white text-xs font-semibold">
-                          Dipilih
-                        </span>
-                      ) : null}
-                      <span
-                        className={`font-mono-num font-bold text-[17px] ${
-                          isSelected ? 'text-[#0F766E]' : 'text-[#141917]'
-                        }`}
-                      >
-                        {formatRupiah(variant.price)}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="bg-[#EDEBE4] rounded-[12px] p-5 space-y-2">
-            <h3 className="font-bold text-sm text-[#141917]">Catatan Layanan</h3>
-            <ul className="text-[13px] leading-relaxed text-[#4E5A54] space-y-1 list-disc pl-4">
-              <li>Tidak perlu membuat akun di TrustApp. Pastikan email dan nomor HP/WhatsApp yang diisi aktif.</li>
-              <li>Setelah klik Buat Pesanan, Anda langsung menerima Kode Order unik untuk melacak status di halaman Cek Pembelian.</li>
-            </ul>
-          </div>
         </div>
+      </section>
 
-        {/* Right: Sticky Guest Order Form */}
-        <div className="lg:col-span-5 lg:sticky lg:top-24">
-          <form
-            onSubmit={handleSubmit((vals) => {
-              setServerError(null);
-              createOrder.mutate(vals);
-            })}
-            className="bg-white border border-[#DFDDD4] rounded-[16px] p-6 sm:p-7 space-y-5"
-            noValidate
-          >
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display font-bold text-xl text-[#141917]">2. Data Pemesan</h2>
-              <span className="px-2.5 py-1 rounded-[6px] bg-[#E6F4F1] text-[#0F766E] text-xs font-semibold">
-                Tanpa Login
-              </span>
+      <section className="max-w-[1200px] mx-auto px-5 sm:px-8 py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left: Description & Variant Selection */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="bg-white border border-[#282828]/10 rounded-[5px] p-6 shadow-[0_5px_20px_rgba(40,40,40,0.04)]">
+              <h2 className="font-display font-semibold text-lg text-[#282828] mb-2">
+                Deskripsi Layanan
+              </h2>
+              <p className="text-sm leading-[1.75] text-[#555555]">{product.description}</p>
             </div>
 
-            {selectedVariant && (
-              <div className="bg-[#F6F5F1] rounded-[10px] px-3.5 py-3 flex items-center justify-between gap-3">
-                <span className="text-[13px] font-semibold text-[#141917]">
-                  {product.name} · {selectedVariant.name}
-                </span>
-                <span className="font-mono-num font-bold text-sm text-[#0F766E] shrink-0">
-                  {formatRupiah(selectedVariant.price)}
-                </span>
-              </div>
-            )}
-
-            {serverError && (
-              <div role="alert" className="p-3.5 rounded-[10px] bg-[#FEE2E2] text-[#B91C1C] text-[13px] font-medium">
-                {serverError}
-              </div>
-            )}
-
-            <div className="space-y-1.5">
-              <label htmlFor="order-email" className="block text-[13px] font-semibold text-[#141917]">
-                Email Aktif *
-              </label>
-              <input
-                id="order-email"
-                type="email"
-                autoComplete="email"
-                placeholder="contoh: budi.santoso@gmail.com"
-                {...register('customer_email')}
-                className="w-full h-11 px-3.5 rounded-[10px] bg-white border border-[#C6C3B8] text-sm text-[#141917]"
-              />
-              {errors.customer_email ? (
-                <p className="text-xs font-medium text-[#B91C1C]">{errors.customer_email.message}</p>
-              ) : (
-                <p className="text-xs text-[#6C7772]">Untuk pengiriman info aktivasi & Cek Pembelian.</p>
-              )}
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="order-phone" className="block text-[13px] font-semibold text-[#141917]">
-                Nomor HP / WhatsApp Aktif *
-              </label>
-              <input
-                id="order-phone"
-                type="tel"
-                autoComplete="tel"
-                placeholder="081234567890"
-                {...register('customer_phone')}
-                className="w-full h-11 px-3.5 rounded-[10px] bg-white border border-[#C6C3B8] text-sm text-[#141917]"
-              />
-              {errors.customer_phone ? (
-                <p className="text-xs font-medium text-[#B91C1C]">{errors.customer_phone.message}</p>
-              ) : (
-                <p className="text-xs text-[#6C7772]">Otomatis masuk ke format pesan WhatsApp.</p>
-              )}
-            </div>
-
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-[13px] font-semibold text-[#141917]">Jumlah Pesanan</span>
-              <div className="inline-flex items-center gap-3 px-2 py-1 rounded-[8px] bg-[#F6F5F1] border border-[#DFDDD4]">
-                <button
-                  type="button"
-                  aria-label="Kurangi jumlah"
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="w-8 h-8 rounded-[6px] hover:bg-white font-mono-num font-bold text-[#4E5A54]"
-                >
-                  -
-                </button>
-                <span className="font-mono-num font-bold text-sm min-w-5 text-center">{quantity}</span>
-                <button
-                  type="button"
-                  aria-label="Tambah jumlah"
-                  onClick={() => setQuantity((q) => Math.min(20, q + 1))}
-                  className="w-8 h-8 rounded-[6px] hover:bg-white font-mono-num font-bold text-[#0F766E]"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <span className="block text-[13px] font-semibold text-[#141917]">Metode Pembayaran</span>
-              <div className="flex flex-wrap gap-2">
-                {(product.payment_methods ?? []).map((pm) => {
-                  const active = pm.id === selectedPaymentId;
+            <div className="space-y-3">
+              <h2 className="font-display font-semibold text-xl text-[#282828]">
+                1. Pilih Paket & Varian Durasi
+              </h2>
+              <div className="space-y-3" role="radiogroup" aria-label="Pilihan varian produk">
+                {(product.variants ?? []).map((variant) => {
+                  const isSelected = variant.id === selectedVariantId;
                   return (
                     <button
-                      key={pm.id}
+                      key={variant.id}
                       type="button"
-                      onClick={() => setSelectedPaymentId(pm.id)}
-                      className={`px-3.5 py-2.5 rounded-[10px] text-[13px] font-semibold transition ${
-                        active
-                          ? 'bg-[#E6F4F1] text-[#0F766E] border border-[#0F766E]'
-                          : 'bg-white text-[#4E5A54] border border-[#DFDDD4] hover:border-[#0F766E]'
+                      role="radio"
+                      aria-checked={isSelected}
+                      disabled={!variant.is_available}
+                      onClick={() => setSelectedVariantId(variant.id)}
+                      className={`w-full text-left px-5 py-4 rounded-[5px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition ${
+                        !variant.is_available
+                          ? 'bg-[#EEEEEE] border border-[#282828]/10 opacity-60'
+                          : isSelected
+                            ? 'bg-[#282828] text-white border-2 border-[#FFBB00] shadow-[0_10px_25px_rgba(0,0,0,0.16)]'
+                            : 'bg-white text-[#282828] border border-[#282828]/10 hover:border-[#FFBB00]'
                       }`}
                     >
-                      {pm.name}
+                      <div>
+                        <p className="font-semibold text-[15px]">{variant.name}</p>
+                        <p className={`text-xs mt-0.5 ${isSelected ? 'text-white/70' : 'text-[#666666]'}`}>
+                          {variant.duration_label} · Tipe {getAccountTypeLabel(variant.account_type)}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        {!variant.is_available ? (
+                          <span className="px-2.5 py-0.5 rounded-[3px] bg-[#DC2626] text-white text-xs font-bold">
+                            Habis
+                          </span>
+                        ) : isSelected ? (
+                          <span className="px-2.5 py-0.5 rounded-[3px] bg-[#FFBB00] text-[#111111] text-xs font-bold">
+                            Dipilih
+                          </span>
+                        ) : null}
+                        <span
+                          className={`font-mono-num font-bold text-lg ${
+                            isSelected ? 'text-[#FFBB00]' : 'text-[#111111]'
+                          }`}
+                        >
+                          {formatRupiah(variant.price)}
+                        </span>
+                      </div>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <label htmlFor="order-note" className="block text-[13px] font-semibold text-[#141917]">
-                Catatan Tambahan (Opsional)
-              </label>
-              <input
-                id="order-note"
-                type="text"
-                placeholder="Mis. Tolong kirim secepatnya"
-                {...register('customer_note')}
-                className="w-full h-11 px-3.5 rounded-[10px] bg-white border border-[#C6C3B8] text-sm text-[#141917]"
-              />
+            <div className="bg-[#282828] text-white rounded-[5px] p-5 space-y-2 border-l-4 border-[#FFBB00]">
+              <h3 className="font-semibold text-sm text-[#FFBB00]">Catatan Layanan</h3>
+              <ul className="text-[13px] leading-relaxed text-white/80 space-y-1 list-disc pl-4">
+                <li>Tidak perlu login atau registrasi akun di TrustApp. Pastikan email dan nomor HP/WA Anda aktif.</li>
+                <li>Setelah klik pesan, Anda langsung memperoleh Kode Order untuk dipantau di halaman Cek Pembelian.</li>
+              </ul>
             </div>
+          </div>
 
-            <div className="pt-4 border-t border-[#DFDDD4] flex items-center justify-between gap-4">
-              <span className="text-sm font-semibold text-[#4E5A54]">Total Pembayaran</span>
-              <span className="font-mono-num font-bold text-2xl text-[#141917]">
-                {formatRupiah(totalAmount)}
-              </span>
-            </div>
-
-            <button
-              type="submit"
-              disabled={createOrder.isPending || !selectedVariant?.is_available}
-              className="w-full py-3.5 px-5 rounded-[10px] bg-[#0F766E] hover:bg-[#115E59] disabled:opacity-50 text-white text-[15px] font-semibold active:translate-y-px transition"
+          {/* Right: Sticky Guest Order Form */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24">
+            <form
+              onSubmit={handleSubmit((vals) => {
+                setServerError(null);
+                createOrder.mutate(vals);
+              })}
+              className="bg-white border border-[#282828]/10 rounded-[5px] overflow-hidden shadow-[0_12px_32px_rgba(40,40,40,0.08)]"
+              noValidate
             >
-              {createOrder.isPending ? 'Memproses Pesanan...' : 'Buat Pesanan & Dapatkan Kode'}
-            </button>
+              <div className="bg-[#282828] text-white px-6 py-4 flex items-center justify-between gap-2 border-b-2 border-[#FFBB00]">
+                <h2 className="font-display font-semibold text-lg">2. Data Pemesan</h2>
+                <span className="px-2.5 py-0.5 rounded-[3px] bg-[#FFBB00] text-[#111111] text-[11px] font-bold uppercase">
+                  Tanpa Login
+                </span>
+              </div>
 
-            <p className="text-xs text-[#6C7772] leading-relaxed">
-              Setelah klik, Anda langsung menerima Kode Order & tombol konfirmasi WhatsApp.
-            </p>
-          </form>
+              <div className="p-6 space-y-5">
+                {selectedVariant && (
+                  <div className="bg-[#F7F7F7] border border-[#282828]/10 rounded-[4px] px-4 py-3 flex items-center justify-between gap-3">
+                    <span className="text-[13px] font-semibold text-[#282828]">
+                      {product.name} · {selectedVariant.name}
+                    </span>
+                    <span className="font-mono-num font-bold text-sm text-[#111111] shrink-0">
+                      {formatRupiah(selectedVariant.price)}
+                    </span>
+                  </div>
+                )}
+
+                {serverError && (
+                  <div role="alert" className="p-3.5 rounded-[4px] bg-[#FEE2E2] text-[#B91C1C] text-[13px] font-medium">
+                    {serverError}
+                  </div>
+                )}
+
+                <div className="space-y-1.5">
+                  <label htmlFor="order-email" className="block text-[13px] font-semibold text-[#282828]">
+                    Email Aktif *
+                  </label>
+                  <input
+                    id="order-email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="contoh: budi.santoso@gmail.com"
+                    {...register('customer_email')}
+                    className="w-full h-11 px-3.5 rounded-[4px] bg-[#F7F7F7] border border-[#282828]/15 text-sm text-[#282828]"
+                  />
+                  {errors.customer_email ? (
+                    <p className="text-xs font-medium text-[#B91C1C]">{errors.customer_email.message}</p>
+                  ) : (
+                    <p className="text-xs text-[#777777]">Untuk pengiriman info aktivasi & Cek Pembelian.</p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="order-phone" className="block text-[13px] font-semibold text-[#282828]">
+                    Nomor HP / WhatsApp Aktif *
+                  </label>
+                  <input
+                    id="order-phone"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder="081234567890"
+                    {...register('customer_phone')}
+                    className="w-full h-11 px-3.5 rounded-[4px] bg-[#F7F7F7] border border-[#282828]/15 text-sm text-[#282828]"
+                  />
+                  {errors.customer_phone ? (
+                    <p className="text-xs font-medium text-[#B91C1C]">{errors.customer_phone.message}</p>
+                  ) : (
+                    <p className="text-xs text-[#777777]">Otomatis masuk ke format pesan WhatsApp.</p>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[13px] font-semibold text-[#282828]">Jumlah Pesanan</span>
+                  <div className="inline-flex items-center gap-3 px-2 py-1 rounded-[4px] bg-[#F7F7F7] border border-[#282828]/15">
+                    <button
+                      type="button"
+                      aria-label="Kurangi jumlah"
+                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      className="w-8 h-8 rounded-[3px] hover:bg-white font-mono-num font-bold text-[#282828]"
+                    >
+                      -
+                    </button>
+                    <span className="font-mono-num font-bold text-sm min-w-5 text-center">{quantity}</span>
+                    <button
+                      type="button"
+                      aria-label="Tambah jumlah"
+                      onClick={() => setQuantity((q) => Math.min(20, q + 1))}
+                      className="w-8 h-8 rounded-[3px] hover:bg-[#FFBB00] font-mono-num font-bold text-[#111111]"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <span className="block text-[13px] font-semibold text-[#282828]">Metode Pembayaran</span>
+                  <div className="flex flex-wrap gap-2">
+                    {(product.payment_methods ?? []).map((pm) => {
+                      const active = pm.id === selectedPaymentId;
+                      return (
+                        <button
+                          key={pm.id}
+                          type="button"
+                          onClick={() => setSelectedPaymentId(pm.id)}
+                          className={`px-3.5 py-2.5 rounded-[4px] text-[13px] font-semibold transition ${
+                            active
+                              ? 'bg-[#FFBB00] text-[#111111]'
+                              : 'bg-[#F7F7F7] text-[#444444] border border-[#282828]/10 hover:border-[#282828]'
+                          }`}
+                        >
+                          {pm.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="order-note" className="block text-[13px] font-semibold text-[#282828]">
+                    Catatan Tambahan (Opsional)
+                  </label>
+                  <input
+                    id="order-note"
+                    type="text"
+                    placeholder="Mis. Tolong kirim secepatnya"
+                    {...register('customer_note')}
+                    className="w-full h-11 px-3.5 rounded-[4px] bg-[#F7F7F7] border border-[#282828]/15 text-sm text-[#282828]"
+                  />
+                </div>
+
+                <div className="pt-4 border-t border-[#282828]/10 flex items-center justify-between gap-4">
+                  <span className="text-sm font-semibold text-[#666666]">Total Pembayaran</span>
+                  <span className="font-mono-num font-bold text-2xl text-[#111111]">
+                    {formatRupiah(totalAmount)}
+                  </span>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={createOrder.isPending || !selectedVariant?.is_available}
+                  className="group w-full py-2.5 pl-5 pr-2.5 rounded-[4px] bg-[#FFBB00] hover:bg-[#E5A800] disabled:opacity-50 text-[#111111] text-[15px] font-bold flex items-center justify-between transition"
+                >
+                  <span>{createOrder.isPending ? 'Memproses Pesanan...' : 'Buat Pesanan & Dapatkan Kode'}</span>
+                  <span className="w-9 h-9 rounded-[3px] bg-[#282828] text-[#FFBB00] flex items-center justify-center">
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

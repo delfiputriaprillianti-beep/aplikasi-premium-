@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { ADMIN_TOKEN_KEY, api } from '@/lib/api';
+import { ADMIN_TOKEN_KEY, api, ensureCsrfCookie } from '@/lib/api';
 import type { AdminUser, ApiResponse } from '@/types';
 
 interface AdminAuthState {
@@ -38,6 +38,7 @@ export const useAdminAuth = create<AdminAuthState>((set) => ({
   login: async (email: string, password: string) => {
     set({ loading: true });
     try {
+      await ensureCsrfCookie(true);
       const res = await api.post<ApiResponse<{ admin: AdminUser; token: string }>>('/admin/auth/login', {
         email,
         password,
