@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build & Cache outputs
+dist/
+build/
+.phpunit.result.cache
+.phpunit.cache/
+*.log
+
+# Secrets & Environment files (allow .env.example)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+*.pem
+*.key
+*.p12
+*.sql
+*.dump
+
+# Local SQLite database & Laravel runtime files
+backend/database/database.sqlite
+backend/public/build/
+backend/public/hot
+backend/public/storage
+backend/storage/*.key
+backend/storage/pail/
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/logs/*.log
+
+# Legacy backup (local archive only)
+_legacy_blade_backup/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.fleet/
+.zed/
+.nova/
+auth.json
